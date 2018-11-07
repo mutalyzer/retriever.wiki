@@ -179,9 +179,9 @@ we get the `Link -> Id` that is the NCBI internal transcript id as `452405284`.
 - `rettype=acc`
 - `retmode=text`
 
-See note from step 3 of Transcript to Protein that uses `esummary`.
+We get a file that contains the accession and the version of the protein: `NM_003002.3`
 
-We get a file that contains the accession and the version of the protein: `NP_002993.1`
+This can be accomplished (as in step 3 of Transcript to Protein above) using `esummary`.
 
 # Additional notes
 - When only an accession is supplied then the most recent version is considered by default ([example](https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=nucleotide&term=NM_003002)).
