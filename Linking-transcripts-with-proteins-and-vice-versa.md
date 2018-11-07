@@ -188,7 +188,7 @@ This can be accomplished (as in step 3 of Transcript to Protein above) using `es
 
 ## Additional notes
 - When only an accession is supplied then the most recent version is considered by default ([example](https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=nucleotide&term=NM_003002)).
-- This method fails for some transcripts/proteins, e.g., for NM_003002.2 we get with [step 1](https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=nucleotide&term=NM_003002.2)
+- This method fails for some transcripts/proteins, e.g., for `NM_003002.2` we get with [step 1](https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=nucleotide&term=NM_003002.2)
 the transcript id as `222352156` but there is no `LinkSetDb` in [step 2](https://eutils.ncbi.nlm.nih.gov/entrez/eutils/elink.fcgi?dbfrom=nucleotide&db=protein&id=222352156). See next method.
 
 # Via file fetch
