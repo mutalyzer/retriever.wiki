@@ -1,4 +1,6 @@
-# Transcript to Protein
+# Via multiple NCBI Entrez calls 
+
+## Transcript to Protein
 
 Let's assume that we are looking for the protein link of the `NM_003002.3`
 transcript.
@@ -45,7 +47,8 @@ The result is:
       </LinkSet>
     </eLinkResult>
 
-From `LinkSet -> LinkSetDb -> Link -> Id` we get the NCBI internal protein id as `4506865`.
+From `LinkSet -> LinkSetDb` for which `LinkName` is `nuccore_protein` we get
+the `Link -> Id` that is the NCBI internal transcript id as `4506865`.
 
 3. We use this in [efetch](https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=protein&id=4506865&rettype=acc&retmode=text) with:
 - `id=4506865`
@@ -79,7 +82,7 @@ Getting the following result:
       </DocSum>
     </eSummaryResult>
 
-# Protein to Transcript
+## Protein to Transcript
 When looking for the transcript link of a protein the process is similar.
 
 1. We start by using the [esearch](https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=protein&term=NP_002993.1) utility with:
@@ -183,5 +186,9 @@ We get a file that contains the accession and the version of the protein: `NM_00
 
 This can be accomplished (as in step 3 of Transcript to Protein above) using `esummary`.
 
-# Additional notes
+## Additional notes
 - When only an accession is supplied then the most recent version is considered by default ([example](https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=nucleotide&term=NM_003002)).
+- This method fails for some transcripts/proteins, e.g., for NM_003002.2 we get with [step 1](https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=nucleotide&term=NM_003002.2)
+the transcript id as `222352156` but there is no `LinkSetDb` in [step 2](https://eutils.ncbi.nlm.nih.gov/entrez/eutils/elink.fcgi?dbfrom=nucleotide&db=protein&id=222352156). See next method.
+
+# Via file fetch
